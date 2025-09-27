@@ -1,0 +1,167 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🍽️ Calories Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease;
+    }
+    h1 {
+      margin-bottom: 10px;
+      color: #333;
+      text-align: center;
+    }
+    p {
+      margin-bottom: 20px;
+      color: #666;
+      text-align: center;
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #ff7b54;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e86a45;
+    }
+    .calorie-counter {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #f0f4ff;
+      text-align: center;
+    }
+    .calorie-icon {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+    .progress-bar {
+      width: 100%;
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+    .progress {
+      height: 20px;
+      width: 0;
+      background: linear-gradient(90deg, #ff7b54, #ffb347);
+      transition: width 0.5s;
+    }
+    .food-list {
+      margin-top: 15px;
+      text-align: left;
+      font-size: 15px;
+    }
+    .food-list li {
+      margin: 5px 0;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🍽️ Calories Calculator -->
+  <div class="container">
+    <h1>🍽️ Calories Calculator</h1>
+    <p>Track your meals and stay fit!</p>
+
+    <label for="food">Select a food:</label>
+    <select id="food">
+      <option value="apple" data-cal="95">🍎 Apple (95 cal)</option>
+      <option value="banana" data-cal="105">🍌 Banana (105 cal)</option>
+      <option value="bread" data-cal="80">🍞 Bread Slice (80 cal)</option>
+      <option value="pizza" data-cal="285">🍕 Pizza Slice (285 cal)</option>
+      <option value="burger" data-cal="354">🍔 Burger (354 cal)</option>
+      <option value="salad" data-cal="150">🥗 Salad (150 cal)</option>
+      <option value="rice" data-cal="200">🍚 Rice Bowl (200 cal)</option>
+    </select>
+
+    <button onclick="addFood()">Add Food</button>
+
+    <div class="calorie-counter">
+      <div class="calorie-icon">🔥</div>
+      <h2>Calories Consumed: <span id="caloriesConsumed">0</span> kcal</h2>
+      <h3>Daily Goal: <span id="calorieGoal">2000</span> kcal</h3>
+
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <ul class="food-list" id="foodList"></ul>
+    </div>
+  </div>
+
+  <script>
+    // --- Calories Calculator Logic ---
+    let caloriesConsumed = 0;
+    const calorieGoal = 2000;
+    document.getElementById("calorieGoal").innerText = calorieGoal;
+
+    function addFood() {
+      let foodSelect = document.getElementById("food");
+      let selectedOption = foodSelect.options[foodSelect.selectedIndex];
+      let foodName = selectedOption.text;
+      let foodCalories = parseInt(selectedOption.getAttribute("data-cal"));
+
+      caloriesConsumed += foodCalories;
+      document.getElementById("caloriesConsumed").innerText = caloriesConsumed;
+
+      // update progress bar
+      let progressPercent = Math.min((caloriesConsumed / calorieGoal) * 100, 100);
+      document.getElementById("progress").style.width = progressPercent + "%";
+
+      // add food to list
+      let foodList = document.getElementById("foodList");
+      let li = document.createElement("li");
+      li.innerText = foodName;
+      foodList.appendChild(li);
+
+      // warning
+      if (caloriesConsumed > calorieGoal) {
+        alert("⚠️ You exceeded your daily calorie goal!");
+      }
+    }
+  </script>
+</body>
